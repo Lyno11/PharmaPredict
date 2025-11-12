@@ -1,0 +1,27 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+~$*
+
+# Backup / temp files created by text editors or Oracle tools
+*.sql~
+*.dmp
+*.sql.bak
+*.sql#*
+
+# Optional: Ignore private connection info (if used later)
+.env
+config/
+credentials/
+secrets/
+
+# Ignore exports or generated output
+/exported_data/
+*.csv
+*.xlsx
+*.json
