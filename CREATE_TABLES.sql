@@ -58,6 +58,16 @@ CREATE table Inventory
 );
 
 -- PATRICK TODO: WAREHOUSE_ORDER TABLE --
+CREATE TABLE Warehouse_Order
+(
+    warehouse_order_ID VARCHAR2(10),
+    medicationID NUMBER(11) NOT NULL REFERENCES Medication(ndcCode), 
+    supplierID VARCHAR2(6) NOT NULL REFERENCES Supplier(supplierID),
+    stock_on_order NUMBER(10) NOT NULL,
+    delivery_date DATE DEFAULT SYSDATE+5,
+        CONSTRAINT warehouse_order_id_pk PRIMARY KEY(warehouse_order_ID)
+);
+
 
 --DANTE PURCHASE_ORDER TABLE-- 
 CREATE table Purchase_Order(
@@ -114,4 +124,27 @@ CREATE TABLE Customer_Order_Detail
     subtotal number(10,2) NOT NULL -- Changed from 2,2 to 10,2
 );
 -- PATRICK TODO: DISPOSALS TABLE --
+CREATE TABLE Disposals
+(
+    disposal_ID VARCHAR2(10),
+    medicationID NUMBER(11) NOT NULL REFERENCES Medication(ndcCode),
+    expiration_date DATE NOT NULL,
+    quantity NUMBER(10) NOT NULL,
+    disposal_date DATE DEFAULT SYSDATE NOT NULL,
+    reason VARCHAR2(255),
+        CONSTRAINT disposals_disposal_id_pk PRIMARY KEY(disposal_ID)
+);
 -- PATRICK TODO: WAREHOUSE_LOG TABLE --
+CREATE TABLE Warehouse_Log
+(
+    logID VARCHAR2(10),
+    warehouse_order_ID VARCHAR2(10) NOT NULL REFERENCES Warehouse_Order(warehouse_order_ID),
+    medicationID NUMBER(11) NOT NULL REFERENCES Medication(ndcCode),
+    quantity_received NUMBER(10),
+    status VARCHAR2(255),
+    date_closed DATE,
+    notes VARCHAR2(255),
+    author VARCHAR2(255),
+    log_date TIMESTAMP, 
+        CONSTRAINT warehouse_log_logID_pk PRIMARY KEY(logID)
+);
