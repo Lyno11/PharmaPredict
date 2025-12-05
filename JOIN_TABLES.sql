@@ -1,0 +1,41 @@
+-- DANTE: SUPPLIER PERFORMANCE
+-- Calculate total amount spent with each supplier.
+SELECT
+    s.NAME AS "Supplier",
+    COUNT(po.ORDERID) AS "Total Orders",
+    SUM(po.TOTAL_COST) AS "Total Cost of All Orders"
+FROM SUPPLIER s
+JOIN PURCHASE_ORDER po ON s.SUPPLIERID = po.SUPPLIERID
+GROUP BY
+    s.NAME,
+    s.SUPPLIERID;
+
+-- DANTE: CUSTOMER ORDER HISTORY
+-- View what customers ordered, including customer details and medication names.
+-- Joins Customer -> Customer_Order -> Customer_Order_Detail -> Medication --
+SELECT
+    c.NAME AS "Customer Name",
+    co.ORDER_NUMBER,
+    co.DATE_PLACED,
+    med.NAME AS "Medication Name",
+    codet.QUANTITY_ORDERED,
+    codet.SUBTOTAL
+FROM CUSTOMER c
+JOIN CUSTOMER_ORDER co ON c.CUSTOMER_ID = co.CUSTOMER_ID
+JOIN CUSTOMER_ORDER_DETAIL codet ON co.ORDER_NUMBER = codet.ORDER_NUMBER
+JOIN MEDICATION med ON codet.MEDICATION_ID = med.NDCCODE
+ORDER BY co.DATE_PLACED DESC;
+
+-- DANTE: INVENTORY STATUS !!! NOT WORKING RN
+-- View current stock levels with the actual medication names instead of just IDs.
+SELECT
+    i.INVENTORYID,
+    med.NAME AS "Medication Name",
+    i.CURRENT_STOCK,
+    i.LOCATION,
+    CASE
+        WHEN i.CURRENT_STOCK <= i.MIN_QUANTITY THEN "REORDER"
+        ELSE "OK"
+    END AS "Stock Status"
+FROM INVENTORY i
+JOIN MEDICATION med ON i.MEDICATIONID = med.NDCCODE;
