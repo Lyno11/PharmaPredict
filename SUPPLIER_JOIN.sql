@@ -1,0 +1,10 @@
+SELECT 
+    po.ORDERID,
+    po.DATE_PLACED,
+    po.TOTAL_COST,
+    s.SUPPLIERID,
+    s.NAME AS "Supplier Name",
+    s.PHONE AS "Supplier Phone"
+FROM PURCHASE_ORDER po
+JOIN SUPPLIER s ON po.SUPPLIERID = s.SUPPLIERID
+ORDER BY po.DATE_PLACED DESC;
