@@ -26,7 +26,7 @@ JOIN CUSTOMER_ORDER_DETAIL codet ON co.ORDER_NUMBER = codet.ORDER_NUMBER
 JOIN MEDICATION med ON codet.MEDICATION_ID = med.NDCCODE
 ORDER BY co.DATE_PLACED DESC;
 
--- DANTE: INVENTORY STATUS !!! NOT WORKING RN
+-- DANTE: INVENTORY STATUS
 -- View current stock levels with the actual medication names instead of just IDs.
 SELECT
     i.INVENTORYID,
@@ -77,3 +77,32 @@ FROM
     Drug_List d
 INNER JOIN 
     Maker_Info m ON d.manufacturerID = m.manufacturerID;
+
+-- PATRICK: PURCHASE ORDERS WITH SUPPLIER INFO
+-- See which supplier fulfilled which purchase order.
+SELECT 
+    po.ORDERID,
+    po.ORDER_DATE,
+    po.TOTAL_COST,
+    s.SUPPLIERID,
+    s.NAME AS "Supplier Name",
+    s.PHONE AS "Supplier Phone"
+FROM PURCHASE_ORDER po
+JOIN SUPPLIER s ON po.SUPPLIERID = s.SUPPLIERID
+ORDER BY po.ORDER_DATE DESC;
+
+-- PATRICK: DETAILED PURCHASE ORDER RECEIPT
+-- View the specific items (medications) inside a Purchase Order.
+SELECT 
+    po.ORDERID,
+    pod.MEDICATIONID,
+    med.NAME AS "Medication Name",
+    med.TYPE,
+    med.FORMAT,
+    pod.QUANTITY,
+    pod.UNIT_COST,
+    (pod.QUANTITY * pod.UNIT_COST) AS TOTAL_COST
+FROM PURCHASE_ORDER po
+JOIN PURCHASE_ORDER_DETAIL pod ON po.ORDERID = pod.ORDERID
+JOIN MEDICATION med ON pod.MEDICATIONID = med.NDCCODE
+ORDER BY po.ORDERID;
