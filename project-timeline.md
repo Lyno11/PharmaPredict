@@ -12,11 +12,11 @@ Following this sequence ensures that foreign key constraints and entity relation
 |------|-------------|-------------|-------------|--------------------|
 | 1 | **Manufacturer** | Base table holding manufacturer details (name, contact info). | — | **Dante** |
 | 2 | **Medication** | Core table containing all medication information; references Manufacturer. | Manufacturer | **Dante** |
-| 3 | **Suppliers** | Supplier master table with contact and location data. | — | **Dare** |
+| 3 | **Suppliers** | Supplier master table with contact and location data. | — | **Dante** |
 | 4 | **Inventory** | Tracks stock quantities and reorder levels for each medication. | Medication | **Dante** |
 | 5 | **Warehouse_Order** | Records incoming warehouse restock requests for medications. | Medication | **Patrick** |
-| 6 | **Purchase_Order** | Tracks supplier orders and delivery estimates. | Suppliers | **Dare** |
-| 7 | **Purchase_Order_Detail** | Associative table linking Purchase_Order and Medication; records quantities and costs. | Purchase_Order, Medication | **Dare** |
+| 6 | **Purchase_Order** | Tracks supplier orders and delivery estimates. | Suppliers | **Dante** |
+| 7 | **Purchase_Order_Detail** | Associative table linking Purchase_Order and Medication; records quantities and costs. | Purchase_Order, Medication | **Dante** |
 | 8 | **Customer** | Customer entity with identifying and contact info. | — | **Lyno** |
 | 9 | **Customer_Order** | Customer purchase records with order dates and statuses. | Customer | **Lyno** |
 | 10 | **Order_Detail (Customer_Order_Detail)** | Associative table linking Customer_Order and Medication; records purchased items and subtotals. | Customer_Order, Medication | **Lyno** |
@@ -55,7 +55,7 @@ Once all tables are created:
 
 | Member | Focus Area | Assigned Tables |
 |---------|-------------|------------------|
-| **Dare** | Supplier & Procurement Management | Suppliers, Purchase_Order, Purchase_Order_Detail |
+| **Team** | Supplier & Procurement Management | Suppliers, Purchase_Order, Purchase_Order_Detail |
 | **Lyno** | Customer & Sales Transactions | Customer, Customer_Order, Order_Detail |
 | **Dante** | Medication & Core Inventory | Manufacturer, Medication, Inventory |
 | **Patrick** | Warehouse Operations & Analytics | Warehouse_Order, Warehouse_Log, Disposals |
