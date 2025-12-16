@@ -1,0 +1,120 @@
+Project PharmaPredict {
+  database_type: 'OracleSQL'
+}
+
+Table Manufacturer {
+  manufacturer_ID integer [pk]
+  name varchar(255) [not null]
+  phone varchar(10) [not null]
+  email varchar(255) [not null, check: `Email LIKE '%@%' AND Email LIKE '%.%'`] //must contain @ and .
+  address varchar(255) [not null]
+}
+
+Table Medication {
+  NDC_Code integer [pk]
+  name varchar(255) [not null]
+  expiration_date timestamp [not null, default: `SYSTIMESTAMP + 365`]
+  type varchar [check: `'brand', 'compounded', 'generic'`]
+  manufacturer_ID integer [not null, ref: < Manufacturer.manufacturer_ID] //1-M
+  format varchar [check: `'tablet', 'capsule', 'liquid', etc`]
+  price decimal(2,2)
+  quantity_available integer [not null]
+  description text
+}
+
+Table Supplier {
+  supplier_ID integer [pk]
+  name varchar(255) [not null]
+  phone varchar(10) [not null]
+  email varchar(255) [not null, check: `Email LIKE '%@%' AND Email LIKE '%.%'`] //must contain @ and .
+  address varchar(255) [not null]
+}
+
+Table Inventory {
+  inventory_ID integer [pk]
+  medication_ID integer [not null, ref: < Medication.NDC_Code] //1-M
+  minimum_quantity integer [not null]
+  current_stock integer [not null]
+  reorder_level integer [not null, note: "this is the number of units that triggers reorders"]
+  location varchar [check: `'stockroom', 'warehouse'`]
+}
+
+Table Warehouse_Order {
+  warehouse_order_ID integer [pk]
+  medication_ID integer [not null, ref: < Medication.NDC_Code] //1-M
+  supplier_ID integer [not null, ref: > Supplier.supplier_ID] //M-1
+  stock_on_order integer [not null]
+  delivery_date timestamp [default: `SYSTIMESTAMP + 2`]
+}
+
+Table Purchase_Order {
+  order_ID integer [pk]
+  supplier_ID integer [not null, ref: < Supplier.supplier_ID] //1-M
+  order_date timestamp [not null, default: `SYSTIMESTAMP`]
+  estimated_delivery timestamp [default: `SYSTIMESTAMP + 2`]
+  status varchar [not null, check: `'placed', 'processing', 'shipped', 'delivered'`]
+  total_cost decimal(2,2)
+}
+
+Table Purchase_Order_Detail {
+  order_ID integer [not null, ref: < Purchase_Order.order_ID] //1-M
+  medication_ID integer [not null, ref: < Medication.NDC_Code] //1-M
+  quantity integer [not null]
+  unit_cost decimal(2,2)
+  total_cost decimal(2,2) [not null]
+
+  indexes {
+    (order_ID, medication_ID) [pk]
+  }
+}
+
+Table Customer {
+  customer_ID integer [pk]
+  name varchar(255) [not null]
+  phone varchar(10) [not null]
+  email varchar(255) [not null, check: `Email LIKE '%@%' AND Email LIKE '%.%'`] //must contain @ and .
+  address varchar(255) [not null]
+  date_of_birth timestamp [not null]
+}
+
+Table Customer_Order {
+  order_number integer [pk]
+  customer_ID integer [not null, ref: < Customer.customer_ID] //1-M
+  date_placed timestamp [default: `SYSTIMESTAMP`]
+  promise_date timestamp [default: `SYSTIMESTAMP + 3`]
+  status varchar [not null, check: `'recieved', 'processing', 'ready'`]
+  fulfilled_date timestamp
+  total_cost decimal(2,2) [not null]
+}
+
+Table Customer_Order_Detail {
+  order_number integer [not null, ref: < Customer_Order.order_number] //1-M
+  medication_ID integer [not null, ref: <> Medication.NDC_Code] //M-M
+  quantity_ordered integer [not null]
+  subtotal decimal(2,2) [not null]
+
+  indexes {
+    (order_number, medication_ID) [pk]
+  }
+}
+
+Table Disposals {
+  disposal_ID integer [pk]
+  medication_ID integer [not null, ref: > Medication.NDC_Code] //M-1
+  expiration_date timestamp [default: `SYSTIMESTAMP`]
+  quantity integer [not null]
+  disposal_date timestamp [default: `SYSTIMESTAMP`]
+  reason varchar [not null, check: `'damaged', 'expired', 'recalled', 'other'`]
+}
+
+Table Warehouse_Log {
+  record_ID integer [pk]
+  warehouse_order_ID integer [not null, ref: > Warehouse_Order.warehouse_order_ID] //M-1
+  medication_ID integer [not null, ref: > Medication.NDC_Code] //M-1
+  quantity_received integer [not null]
+  status varchar [not null, check: `'placed', 'processing', 'shipped', 'delivered'`]
+  date_closed timestamp
+  notes text
+  author varchar(255) [not null]
+  log_date timestamp [default: `SYSTIMESTAMP`]
+}
