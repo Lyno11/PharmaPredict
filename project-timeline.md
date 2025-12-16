@@ -29,25 +29,31 @@ Following this sequence ensures that foreign key constraints and entity relation
 
 ### **Phase 1: Table Refinement**
 Each member refines their assigned table attributes, ensuring:
-- Proper **data types** (Oracle-compatible)
-- Primary and foreign key constraints
-- NOT NULL, UNIQUE, and CHECK conditions as needed
-- Meaningful attribute names consistent with schema documentation
+- Proper **Oracle-compatible data types**
+- Accurate **primary and foreign key constraints**
+- Inclusion of **NOT NULL**, **UNIQUE**, and **CHECK** conditions
+- Attribute names consistent with the schema documentation
+
+---
 
 ### **Phase 2: Table Creation in Oracle SQL**
 Follow the table creation order above.  
-- Each member should first test their tables **independently** (using dummy inserts).
-- During integration, ensure all **foreign key references** are active and error-free.
+- Each member tests their tables **independently** (using sample inserts).  
+- During integration, verify all **foreign key relationships** are valid and error-free.
+
+---
 
 ### **Phase 3: Data Integration Testing**
-Once all tables are created:
-- Validate one-to-many and many-to-many relationships using **JOIN queries**.
-- Verify **referential integrity** and cascading deletes/updates.
-- Populate the schema with **sample pharmacy data** for testing predictive queries.
+After all tables are created:
+- Validate **one-to-many** and **many-to-many** relationships using `JOIN` queries.  
+- Ensure **referential integrity** and cascading behavior are correct.  
+- Insert **sample data** for performance and predictive testing.
+
+---
 
 ### **Phase 4: Derived Data & Optimization**
-- Patrick will implement the `Warehouse_Log` table and define **views or materialized views** for predictive inventory analytics.
-- Team can collaborate on **stored procedures, triggers, and sample reports**.
+- **Patrick** will implement the `Warehouse_Log` table and define **views or materialized views** for analytics.
+- The team will collaborate on **stored procedures**, **triggers**, and **sample reports** for pharmacy operations.
 
 ---
 
@@ -62,16 +68,16 @@ Once all tables are created:
 
 ---
 
-## Collaboration
+## Collaboration Guidelines
 
-- All team members should create their SQL files under `/sql/<member_name>/` in the repository.  
-- File naming convention: `create_<table_name>.sql`
+- Store all SQL files in `/sql/<member_name>/`  
+- File naming convention: `create_<table_name>.sql`  
   - Example: `create_medication.sql`
-- Each SQL file should include:
-  - A short header comment with author, date, and dependencies.
-  - Table creation script with constraints.
-  - 2–3 sample INSERT statements for testing.
-- Use **pull requests** for merging changes to maintain clean version control.
-- Test the schema on a shared Oracle instance or using local Oracle XE installs.
+- Each SQL file must include:
+  - A short header comment with author, date, and dependencies
+  - Full `CREATE TABLE` script with constraints
+  - 2–3 example `INSERT` statements for testing
+- Use **pull requests** to merge changes in the shared repository.
+- Test schema integration on the **shared Oracle SQL Web instance** before final submission.
 
 ---
